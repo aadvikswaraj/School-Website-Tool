@@ -1,0 +1,66 @@
+{% extends 'basic/basic-2-v1.html' %}
+
+{% block title %}Admission Enquiry{% endblock %}
+
+{% block head_banner_title %}Admission{% endblock %}
+{% block head_banner_uri %}Admission{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/basic/css/form-v1.css">
+<style>
+    .frm-cnt{
+        margin-bottom: 60px;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<form id="frm" class="frm-cnt" action="/admission-enquiry/" method="post">
+    {% csrf_token %}
+    <h2 class="frm-title">Admission Enquiry</h2>
+    <div class="inp-cnt">
+        <label for="student-name" class="label">Student's Name<span class="inp-required">*</span></label>
+        <input type="text" id="student-name" class="inp bx-bb o-none" placeholder="Enter student name">
+        <label for="student-name" id="student-name-err" class="inperr d-none"></label>
+    </div>
+    <div class="inp-cnt">
+        <label for="lname" class="label">Admission into (Grade)</label>
+        <select id="grade" class="inp bx-bb o-none">
+            <option value="">- Select Grade -</option>
+            <option value="lkg">LKG</option>
+            <option value="ukg">UKG</option>
+            <option value="nursury">NURSURY</option>
+            <option value="1">I</option>
+            <option value="2">II</option>
+            <option value="3">III</option>
+            <option value="4">IV</option>
+            <option value="5">V</option>
+            <option value="6">VI</option>
+            <option value="7">VII</option>
+            <option value="5">VIII</option>
+            <option value="9">IX</option>
+            <option value="10">X</option>
+            <option value="11">XI</option>
+            <option value="12">XII</option>
+        </select>
+    </div>
+    <div class="inp-cnt">
+        <label for="phone" class="label">Mobile number<span class="inp-required">*</span></label>
+        <input type="number" id="phone" class="inp bx-bb o-none hide-numbar" placeholder="Enter mobile number" autocomplete="off">
+        <label for="phone" id="phone-err" class="inperr d-none"></label>
+    </div>
+    <div class="inp-cnt">
+        <label for="email" class="label">Email address</label>
+        <input type="email" id="email" class="inp bx-bb o-none" placeholder="Enter email address" autocomplete="off">
+        <label for="email" id="email-err" class="inperr d-none"></label>
+    </div>
+    <div class="action-cnt">
+        <button type="submit" id="frm-submit-btn" class="submit-btn b-none o-none c-pointer" disabled>Submit</button>
+    </div>
+</form>
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/basic/js/form-v1.js"></script>
+<script src="/static/admission-enquiry/js/admission-enquiry-v1.js"></script>
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_admission_enquires %} active{% endblock %}
+
+{% block title %}Admission enquires{% endblock %}
+
+{% block head %}
+<script src="/static/admin/admission-enquires/js/manage-admission-enquires-pre-v1.js"></script>
+{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+    <h1 class="h3">Admission enquires</h1>
+</div>
+<div class="d-flex justify-content-md-end mb-3 mt-1">
+    <form class="d-flex flex-row align-items-center ms-4" method="get" accept="/admin/admission-enquires/">
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="is_unread" name="is_unread"{% if is_unread %} checked{% endif %}>
+            <label class="form-check-label text-nowrap" for="is_unread">Unread Messages</label>
+        </div>
+        <input class="form-control me-2" type="tel" name="q" placeholder="Enter Phone" maxlength="10" minlength="10" value="{% if query %}{{ query }}{% endif %}">
+        <button class="btn btn-danger" type="submit">Search</button>
+    </form>
+</div>
+{% if enquires|length != 0 %}
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr class="border-0">
+            <th scope="col" class="border-0">Student Name</th>
+            <th scope="col" class="border-0">Grade</th>
+            <th scope="col" class="border-0">Phone</th>
+            <th scope="col" class="border-0">Email</th>
+            <th scope="col" class="border-0">Recieved At</th>
+            <th scope="col" class="border-0">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for enquiry in enquires %}
+        <tr>
+            <td class="align-middle">{{ enquiry.student_name }}</td>
+            <td class="align-middle">{{ enquiry.grade|title }}</td>
+            <td class="align-middle">{{ enquiry.phone }}</td>
+            <td class="align-middle">{{ enquiry.email }}</td>
+            <td class="align-middle">{{ enquiry.timestamp }}</td>
+            <td class="align-middle">
+                {% if enquiry.is_seen %}
+                <button type="button" class="btn btn-success btn-sm" disabled>Enquiry Seen</button>
+                {% else %}
+                <button type="button" class="btn btn-success btn-sm" onclick="mark_enquiry_seen({{ enquiry.id }}, this);">Mark as Read</button>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="d-flex flex-row justify-content-end">
+    {% if previous_page <= 0 %}
+    <a href="javascript:void();" class="btn btn-outline-primary rounded-0 border-end-0 disabled">Previous</a>
+    {% else %}
+    <a href="/admin/admission-enquires/?page={{ previous_page }}{% if query %}&q={{ query }}{% endif %}" class="btn btn-outline-primary rounded-0 border-end-0 disabled">Previous</a>
+    {% endif %}
+    <a href="" class="btn btn-primary rounded-0">{{ page }}</a>
+    {% if next_page >= no_of_pages %}
+    <a href="javascript:void();" class="btn btn-outline-primary rounded-0 disabled">Next</a>
+    {% else %}
+    <a href="/admin/admission-enquires/?page={{ next_page }}{% if query %}&q={{ query }}{% endif %}" class="btn btn-outline-primary rounded-0 disabled">Next</a>
+    {% endif %}
+</div>
+{% else %}
+
+{% if query %}
+<h3 class="h4 text-center mt-5 text-secondary">No results found for "{{ query }}"</h3>
+{% else %}
+<h3 class="h4 text-center mt-5 text-secondary">No data available</h3>
+{% endif %}
+
+{% endif %}
+{% endblock %}
+
+{% block  bottom %}{% endblock %}

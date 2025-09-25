@@ -1,0 +1,42 @@
+{% extends 'basic/basic-2-v1.html' %}
+
+{% block title %}{{ page.title }}{% endblock %}
+{% block head_banner_title %}{{ page.title }}{% endblock %}
+{% block head_banner_uri %}{{ page.title }}{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/basic/css/info-v1.css">
+{% if admin_preview %}
+<style>
+    .preview-msg{
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: #ffe318;
+        font-size: 16px;
+        padding: 8px 10px;
+        height: 35.2px;
+        z-index: 10;
+    }
+    .topnav{
+        margin-top: 35.2px;
+    }
+</style>
+{% endif %}
+{% endblock %}
+
+{% block body %}
+{% if admin_preview %}
+<div class="preview-msg p-fixed txt-center bx-bb">Static Page Preview ({% if page.is_active %}Active{% else %}Inactive{% endif %})</div>
+{% endif %}
+<div class="info-cnt d-flex fd-row m-auto">
+    {% if page.image %}
+    <img class="img" src="{{ page.image }}" alt="{{ page.title }}">
+    {% endif %}
+    <div class="content">
+        {{ page.content|safe }}
+    </div>
+</div>
+{% endblock %}
+
+{% block bottom %}{% endblock %}

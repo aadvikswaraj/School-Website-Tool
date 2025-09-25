@@ -1,0 +1,22 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_static_pages %} active{% endblock %}
+
+{% block title %}Delete Static Page{% endblock %}
+
+{% block head %}{% endblock %}
+
+{% block body %}
+<form id="frm" action="/admin/static-pages/delete/{{ page.id }}" method="post" class="container my-3" style="max-width: 1200px;">
+  {% csrf_token %}
+    <h1 class="h3 pb-2 mb-3 border-bottom">Delete Static Page</h1>
+    <p>Are you sure you wants to delete ({{ page.title }}) it?</p>
+    <button type="submit" id="frm-submit-btn" class="btn btn-danger mt-2 mb-5">Yes</button>
+    <button type="submit" id="frm-submit-btn" class="btn btn-danger mt-2 mb-5">No</button>
+</form>
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/basic/js/form-v1.js"></script>
+<script src="/static/admin/static-pages/js/edit-static-page-v1.js"></script>
+{% endblock %}

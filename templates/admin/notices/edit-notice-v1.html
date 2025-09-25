@@ -1,0 +1,65 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_notices %} active{% endblock %}
+
+{% block title %}Edit Notice{% endblock %}
+
+{% block head %}
+<script src="https://cdn.tiny.cloud/1/0ue8mtlw6om4gv1zo3h1k2sak9kpunhr0e5ccnb1jrizoah3/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+    tinymce.init({
+      selector: '#content',
+      plugins: [
+      'advlist autolink lists link image charmap print preview anchor',
+      'searchreplace visualblocks code fullscreen',
+      'insertdatetime media table paste code help wordcount'
+      ],
+      toolbar: 'undo redo | formatselect | ' +
+      'bold italic backcolor | alignleft aligncenter ' +
+      'alignright alignjustify | bullist numlist outdent indent | ' +
+      'removeformat | help',
+      height: '400px',
+      setup: function (editor) {
+        editor.on('change', function () {
+            tinymce.triggerSave();
+        });
+      }
+    });
+</script>
+{% endblock %}
+
+{% block body %}
+<form id="frm" action="/admin/notices/edit/{{ notice.id }}/" method="post" class="container my-3" style="max-width: 1200px;" enctype="multipart/form-data">
+  {% csrf_token %}
+  <h1 class="h3 pb-2 mb-3 border-bottom">Edit Notice</h1>
+    <div class="mb-4">
+      <label for="title" class="form-label">Title<span class="ms-1 text-danger">*</span></label>
+      <input type="title" class="form-control" name="title" id="title" placeholder="Enter title" maxlength="100" autocomplete="off" value="{{ notice.title }}">
+      <p id="title-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+   <div class="mb-4">
+        <p class="text-secondary">Notice<span class="ms-1 text-danger">*</span></p>
+        <textarea name="content" id="content" class="form-control">{{ notice.content }}</textarea>
+        <p id="content-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="mb-4">
+        <label for="attachment" class="form-label">Attachment</label>
+        <input type="file" max="10" class="form-control" name="attachment" id="attachment" autocomplete="off">
+        {% if notice.attachment %}
+        <div class="d-flex flex-row mt-1">
+          <div class="form-check me-5">
+            <input class="form-check-input" type="checkbox" name="is_delete_attachment" id="is-delete-attachment">
+            <label class="form-check-label" for="is-delete-attachment">Delete Attachment</label>
+          </div>
+          <a href="{{ notice.attachment }}" target="_blank">View Attachment</a>
+        </div>
+        {% endif %}
+    </div>
+    <button type="submit" id="frm-submit-btn" class="btn btn-danger mt-2 mb-5" disabled>Save File</button>
+</form>
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/basic/js/form-v1.js"></script>
+<script src="/static/admin/notices/js/edit-notice-v1.js"></script>
+{% endblock %}

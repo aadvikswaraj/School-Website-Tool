@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %} - B.D. Public School</title>
+    <link rel="icon" type="image/png" href="/static/imgs/fevi.png">
+    <link rel="stylesheet" href="/static/font-awesome/css/all.min.css">
+    <link rel="stylesheet" href="/static/basic/css/basic-v1.css">
+    <link rel="stylesheet" href="/static/basic/js/basic-v1.js">
+    <link rel="stylesheet" href="/static/nav-basic/css/nav-basic-v1.css">
+    <script src="/static/basic/js/basic-v1.js"></script>
+    <script src="/static/nav-basic/js/nav-basic-pre-v1.js"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header class="topnav">
+        <div class="head">
+            <div class="head-inner d-flex fd-row m-auto">
+                <ul class="menu">
+                    <li class="d-inline mr-10"><a href="mailto:{{ school_info.email }}"><i class="fas fa-envelope"></i>{{ school_info.email }}</a></li>
+                    <li class="d-inline"><a href="tel:{{ school_info.phone }}"><i class="fas fa-phone"></i>{{ school_info.phone }}</a></li>
+                </ul>
+                {% if school_info.facebook or school_info.youtube or school_info.instagram or school_info.twitter %}
+                <ul class="social-links">
+                    {% if school_info.facebook %}
+                    <li class="d-inline mr-15"><a href="{{ school_info.facebook }}"><i class="fab fa-facebook"></i></a></li>
+                    {% endif %}
+                    {% if school_info.youtube %}
+                    <li class="d-inline mr-15"><a href="{{ school_info.youtube }}"><i class="fab fa-youtube"></i></a></li>
+                    {% endif %}
+                    {% if school_info.instagram %}
+                    <li class="d-inline mr-15"><a href="{{ school_info.instagram }}"><i class="fab fa-instagram"></i></a></li>
+                    {% endif %}
+                    {% if school_info.twitter %}
+                    <li class="d-inline mr-15"><a href="{{ school_info.twitter }}"><i class="fab fa-twitter"></i></a></li>
+                    {% endif %}
+                </ul>
+                {% endif %}
+            </div>
+        </div>
+        <div class="nav bg-white">
+            <div class="nav-inner d-flex fd-row a-center m-auto">
+                <a href="/" class="logo d-iblock">
+                    <img src="/static/imgs/logo/logo-v1.png" alt="B.D. Public School">
+                </a>
+                <ul class="menu ls-none p-relative">
+                    <li class="d-iblock active"><a href="/">Home</a></li>
+                    <li id="about-link" class="d-iblock">
+                        <a href="javascript:void(0);">About Us<i class="fa fa-angle-down"></i></a>
+                        <ul id="about-dropdown" class="dropdown p-absolute ls-none">
+                            <li><a href="/aims/">Aims and Objectives</a></li>
+                            <li><a href="/achievements/">Achievements</a></li>
+                            <li><a href="/our-constitution/">Our Constitution</a></li>
+                            <li><a href="/directors-message/">Director's Message</a></li>
+                            <li><a href="/school-committee/">School Committee</a></li>
+                        </ul>
+                    </li>
+                    <li id="gallary-link" class="d-iblock">
+                        <a href="javascript:void(0);">Gallary<i class="fa fa-angle-down"></i></a>
+                        <ul id="gallary-dropdown" class="dropdown p-absolute ls-none">
+                        <li><a href="/gallary/media/">Media Gallary</a></li>
+                            <li><a href="/gallary/photos/">Photo Gallary</a></li>
+                            <li><a href="/gallary/videos/">Video Gallary</a></li>
+                        </ul>
+                    </li>
+                    <li class="d-iblock"><a href="/admission-enquiry/">Admission</a></li>
+                    <li class="d-iblock"><a href="/contact/">Reach Us</a></li>
+                    <li class="d-iblock"><a href="/notices/">Notices</a></li>
+                    <li class="d-iblock"><a href="/pay-fees/">Pay Fees</a></li>
+                </ul>
+                <span class="mobile-menu-btn c-pointer" onclick="toggle_mobile_menu();"><span class="txt">Menu</span><i class="fas fa-bars"></i></span>
+            </div>
+        </div>
+        <nav class="sidenav-cnt d-flex fd-row p-fixed d-none">
+            <ul class="sidenav bg-white">
+                <li><a href="/">Home</a></li>
+                <li class="menu active">
+                    <a href="javascript:void(0);" onclick="toggle_micromenu(this);">About Us<i class="fas fa-sort-down ml-5"></i></a>
+                    <ul class="sidenav-micromenu o-hidden">
+                        <li><a href="/aims/">Aims and Objectives</a></li>
+                        <li><a href="/achievements/">Achievements</a></li>
+                        <li><a href="/our-constitution/">Our Constitution</a></li>
+                        <li><a href="/directors-message/">Director's Message</a></li>
+                        <li><a href="/school-committee/">School Committee</a></li>
+                    </ul>
+                </li>
+                <li class="menu active">
+                    <a href="javascript:void(0);" onclick="toggle_micromenu(this);">Gallary<i class="fas fa-sort-down ml-5"></i></a>
+                    <ul class="sidenav-micromenu o-hidden">
+                        <li><a href="gallary/media/">Media Gallary</a></li>
+                        <li><a href="gallary/photos/">Photo Gallary</a></li>
+                        <li><a href="gallary/videos/">Video Gallary</a></li>
+                    </ul>
+                </li>
+                <li><a href="/admission-enquiry/">Admission</a></li>
+                <li><a href="/contact/">Reach Us</a></li>
+                <li><a href="/notices/">Notices</a></li>
+                <li><a href="/pay-fees/">Pay Fees</a></li>
+                <li class="developer">Developed by <a href="/developer-contact/">Aadvik Swaraj</a></li>
+            </ul>
+            <button class="sidenav-close-btn o-none b-none bg-none txt-white c-pointer" onclick="toggle_mobile_menu();">×</button>
+        </nav>
+    </header>
+    <main>
+        {% block body %}{% endblock %}
+        <footer class="p-relative">
+            <div class="footer d-flex fd-row f-wrap j-center">
+                <div class="item about-cnt">
+                    <img src="/static/imgs/logo/logo-v1.png" class="d-block m-auto mb-15 bx-bb" alt="B.D. Public School">
+                    <p class="about">
+                        B.D. Public School, Affiliated to CBSE, is run under the aegis of Budha Vikash Samiti. The zenith which the school has been able to reach is largely due to the untiring effort and devotion of Shri Sheo Bihari Roy whose services the school still enjoys as its Director. Some eminent educationists, like Dr. D.N. Mishra (Rtd. Prof., Patna University, Patna)..
+                    </p>
+                    <a href="/aims/" class="read-more-btn"></a>
+                </div>
+                <div class="item quick-links-cnt">
+                    <p class="title mb-5">Quick Links</p>
+                    <ul class="ls-none">
+                        <li>
+                            <a href="/"><i class="fa fa-chevron-circle-right mr-5"></i> Home</a>
+                        </li>
+                        <li>
+                            <a href="/aims/"><i class="fa fa-chevron-circle-right mr-5"></i> Admission</a>
+                        </li>
+                        <li>
+                            <a href="/aims/"><i class="fa fa-chevron-circle-right mr-5"></i> About Us</a>
+                        </li>
+                        <li>
+                            <a href="/achievements/"><i class="fa fa-chevron-circle-right mr-5"></i> Achievements</a>
+                        </li>
+                        <li>
+                            <a href="/achievements/"><i class="fa fa-chevron-circle-right mr-5"></i> Contact Us</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="item gallary-school-timing-cnt">
+                    <div class="gallary mb-15">
+                        <p class="title mb-5">Gallary</p>
+                        <ul class="ls-none">
+                            <li>
+                                <a href="/gallary/media/"><i class="fa fa-chevron-circle-right mr-5"></i> Media Gallary</a>
+                            </li>
+                            <li>
+                                <a href="/gallary/photo/"><i class="fa fa-chevron-circle-right mr-5"></i> Photo Gallary</a>
+                            </li>
+                            <li>
+                                <a href="/gallary/video/"><i class="fa fa-chevron-circle-right mr-5"></i> Video Gallary</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="school-timing">
+                        <p class="title mb-5">School Timing</p>
+                        <p class="timing">{{ school_info.timing }}</p>
+                    </div>
+                </div>
+                <div class="item contact-dtls-cnt">
+                    <p class="title mb-5">Contact Us</p>
+                    <ul class="dtls ls-none">
+                        <li class="mb-10">
+                            <p class="attriute">Address :</p>
+                            <p class="value">Buddha Colony, Patna - 800001</p>
+                        </li>
+                        <li class="mb-10">
+                            <p class="attriute">Phone :</p>
+                            <a href="tel:{{ school_info.phone }}" class="value">{{ school_info.phone }}</a>
+                        </li>
+                        <li class="mb-10">
+                            <p class="attriute">Fax No :</p>
+                            <a href="tel:{{ school_info.fax }}" class="value">{{ school_info.fax }}</a>
+                        </li>
+                        <li class="mb-10">
+                            <p class="attriute">Email :</p>
+                            <a href="mailto:{{ school_info.email }}" class="value">{{ school_info.email }}</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="developer txt-center txt-white">Copyright © 2022 all right reserved | Developed by <a href="/developer-contact/">Aadvik Swaraj</a></div>
+        </footer>
+    </main>
+    {% block bottom %}{% endblock %}
+</body>
+</html>

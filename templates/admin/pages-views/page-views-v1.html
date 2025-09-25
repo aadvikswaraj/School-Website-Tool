@@ -1,0 +1,53 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block title %}Pages Views{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/admin/pages-views/css/page-views-v1.css">
+{% endblock %}
+
+{% block body %}
+{% if chart %}
+<div class="pay-fees-click-chart-cnt mt-3 mb-5">
+    <h3 class="h4 mb-3">{{ chart.title }} <span class="upto-time">(Last {{ chart.days|length }} days)</span></h3>
+    <div class="chart-cnt">
+        <canvas id="chart" height="400"></canvas>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block bottom %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@2.9.4/dist/Chart.min.js" integrity="sha384-zNy6FEbO50N+Cg5wap8IKA4M/ZnLJgzc6w2NqACZaK0u0FXfOWRRJOnQtpZun8ha" crossorigin="anonymous"></script>
+<script>
+    {% if chart %}
+    new Chart(document.getElementById('chart'), {
+        type: 'line',
+        data: {
+            labels: {{ chart.days }},
+            datasets: [{
+                data: {{ chart.data }},
+                lineTension: 0,
+                backgroundColor: 'transparent',
+                borderColor: '#007bff',
+                borderWidth: 4,
+                pointBackgroundColor: '#007bff'
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                yAxes: [{
+                    ticks: {
+                    beginAtZero: false
+                }
+            }]
+        },
+        legend: {
+            display: false
+        }
+    }
+    });
+    {% endif %}
+</script>
+{% endblock %}

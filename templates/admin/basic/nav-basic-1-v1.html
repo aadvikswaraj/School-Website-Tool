@@ -1,0 +1,126 @@
+{% load admin_tags %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/png" href="/static/imgs/fevi.png">
+    <link href="/static/bootstrap-5.1.3/css/bootstrap.min.css" rel="stylesheet">
+    <script src="/static/basic/js/basic-v1.js"></script>
+    <link rel="stylesheet" href="/static/admin/nav-basic/css/nav-basic-1-v1.css">
+    <title>{% block title %}{% endblock %}</title>
+    {% block head %}{% endblock %}
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top p-0">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/admin/"><b>B.D. Public School{% if 'superadmin' in login_profile.permissions %} &nbsp;(SuperAdmin){% endif %}</b></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <div class="dropdown ms-3 me-2">
+            <a class="nav-link dropdown-toggle text-white" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" aria-expanded="false">Welcome {{ login_profile.name|loggedin_name }}</a>
+            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="/admin/my-profile/">My Profile</a></li>
+              <li><a class="dropdown-item" href="/admin/my-profile/change-password/">Change Password</a></li>
+              <li><a class="dropdown-item" href="/">Preview Site</a></li>
+              <li><a class="dropdown-item" href="/admin/signout/">Signout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="container-fluid">
+      <div class="row">
+        <aside id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+          <div class="position-sticky pt-2">
+            <ul class="nav flex-column">
+              <li class="nav-item">
+                <a class="nav-link{% block admin_home %}{% endblock %}" href="/admin/"><span data-feather="home"></span>Dashboard</a>
+              </li>
+              {% if 'superadmin' in login_profile.permissions or 'view_admission_enquiry' in login_profile.permissions %}
+              <li class="nav-item">
+                <a class="nav-link{% block admin_admission_enquires %}{% endblock %}" href="/admin/admission-enquires/"><span data-feather="archive"></span>Admission enquires</a>
+              </li>
+              {% endif %}
+              {% if 'superadmin' in login_profile.permissions or 'view_contact_alert' in login_profile.permissions %}
+              <li class="nav-item">
+                <a class="nav-link{% block admin_contact_alerts %}{% endblock %}" href="/admin/contact-alerts/"><span data-feather="bell"></span>Contact alerts</a>
+              </li>
+              {% endif %}
+              {% if 'superadmin' in login_profile.permissions or 'view_gallary' in login_profile.permissions %}
+              <li class="nav-item">
+                <a class="nav-link{% block admin_gallary %}{% endblock %}" href="/admin/gallary/"><span data-feather="image"></span>Gallary</a>
+              </li>
+              {% endif %}
+              {% if 'superadmin' in login_profile.permissions or 'view_gallary_group' in login_profile.permissions %}
+              <li class="nav-item">
+                <a class="nav-link{% block admin_gallary_groups %}{% endblock %}" href="/admin/gallary-groups/"><span data-feather="bar-chart-2"></span>Gallary groups</a>
+              </li>
+              {% endif %}
+              {% if 'superadmin' in login_profile.permissions or 'view_notice' in login_profile.permissions %}
+              <li class="nav-item">
+                <a class="nav-link{% block admin_notices %}{% endblock %}" href="/admin/notices/"><span data-feather="alert-circle"></span>Notices</a>
+              </li>
+              {% endif %}
+              {% if 'superadmin' in login_profile.permissions or 'view_static_page' in login_profile.permissions %}
+              <li class="nav-item">
+                <a class="nav-link{% block admin_static_pages %}{% endblock %}" href="/admin/static-pages/"><span data-feather="layout"></span>Static Pages</a>
+              </li>
+              {% endif %}
+              {% if 'superadmin' in login_profile.permissions or 'view_admin' in login_profile.permissions %}
+              <li class="nav-item">
+                <a class="nav-link{% block admin_admins %}{% endblock %}" href="/admin/admins/"><span data-feather="user-check"></span>Admins</a>
+              </li>
+              {% endif %}
+            </ul>
+            {% if 'superadmin' in login_profile.permissions or 'vew_home_slide' in login_profile.permissions %}
+            <h6 class="sidebar-heading d-flex justify-content-between align-items-center px-3 mt-4 mb-1 text-muted">
+              <span>Extra Activity</span>
+              <a class="link-secondary" href="#" aria-label="Add a new report">
+                <span data-feather="plus-circle"></span>
+              </a>
+            </h6>
+            <ul class="nav flex-column mb-2">
+              <li class="nav-item">
+                <a class="nav-link{% block admin_home_slides %}{% endblock %}" href="/admin/home-slides/">
+                  <span data-feather="file-text"></span>
+                  Home Slides
+                </a>
+                {% if 'superadmin' in login_profile.permissions %}
+                <a class="nav-link{% block admin_school_info %}{% endblock %}" href="/admin/school-info/">
+                  <span data-feather="file-text"></span>
+                  School Info
+                </a>
+                {% endif %}
+              </li>
+            </ul>
+            {% endif %}
+          </div>
+        </aside>
+        <main class="col-md-9 ms-sm-auto col-lg-10 p-0">
+          {% if messages %}
+          {% for message in messages %}
+          <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            <strong>{% if message.tags == 'danger' %}Error{% elif message.tags == 'info' %}Info{% else %}Success{% endif %}!</strong> {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+          {% endfor %}
+          {% endif %}
+          <div>
+            <div class=" px-md-3">
+              {% block body %}{% endblock %}
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="/static/bootstrap-5.1.3/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/feather-icons-4.28.0/feather.min.js"></script>
+    <script>
+      feather.replace({ 'aria-hidden': 'true' });
+    </script>
+    {% block bottom %}{% endblock %}
+  </body>
+</html>

@@ -1,0 +1,85 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_admins %} active{% endblock %}
+
+{% block title %}Add Admin{% endblock %}
+
+{% block  head %}{% endblock %}
+
+{% block  body %}
+<form id="frm" action="/admin/admins/add/" method="post" class="container my-3" style="max-width: 1200px;">
+    {% csrf_token %}
+    <h1 class="h3 pb-2 mb-3 border-bottom">Add Admin</h1>
+    <div class="mb-4">
+        <label for="name" class="form-label">Name<span class="ms-1 text-danger">*</span></label>
+        <input type="text" class="form-control" name="name" id="name" placeholder="Enter name" maxlength="100" autocomplete="off" value="{{ admin.name }}">
+        <p id="name-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="mb-4">
+        <label for="username" class="form-label">Username<span class="ms-1 text-danger">*</span></label>
+        <input type="text" class="form-control" name="username" id="username" placeholder="Enter Username" maxlength="100" autocomplete="off" value="{{ admin.username }}">
+        <p id="username-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="mb-4">
+        <label for="password" class="form-label">Password<span class="ms-1 text-danger">*</span></label>
+        <input type="password" class="form-control" name="password" id="password" placeholder="Enter Password" maxlength="100" autocomplete="off">
+        <p id="password-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="mb-3">
+        <label for="phone" class="form-label">Mobile Number<span class="ms-1 text-danger">*</span></label>
+        <input type="tel" max="10" class="form-control" name="phone" id="phone" placeholder="Enter mobile number" minlength="10" maxlength="10" autocomplete="off" value="{{ admin.phone }}">
+        <p id="phone-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="mb-4">
+        <label for="email" class="form-label">Email</label>
+        <input type="email" class="form-control" name="email" id="email" placeholder="Enter email" maxlength="320" autocomplete="off" value="{% if admin.email %}{{ admin.email }}{% endif %}">
+        <p id="email-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="form-check form-switch mb-4">
+        <input class="form-check-input" type="checkbox" id="is_active" name="is_active"{% if admin.is_active %} checked{% endif %}>
+        <label class="form-check-label" for="is_active">Is Active</label>
+    </div>
+    <div class="form-check form-switch mb-4">
+        <input class="form-check-input" type="checkbox" role="switch" id="is_superadmin" name="is_superadmin"{% if admin.is_superadmin %} checked{% endif %}>
+        <label class="form-check-label" for="is_superadmin">Is Superadmin</label>
+    </div>
+    <p class="text-secondary">Permissions</p>
+    <div id="permissions-cnt" class="mb-4">
+        {% for key,val in all_permissions.items %}
+        <div class="form-check form-check-inline">
+            <input class="form-check-input" type="checkbox" id="permission_{{ key }}" value="{{ key }}">
+            <label class="form-check-label" for="permission_{{ key }}">{{ val }}</label>
+        </div>
+        {% endfor %}
+    </div>
+    <input type="hidden" name="permissions" id="permissions">
+    <div class="mb-3">
+        <label for="address" class="form-label">City</label>
+        <input type="name" class="form-control" name="city" id="city" placeholder="Enter city" maxlength="100" autocomplete="off" value="{% if admin.city %}{{ admin.city }}{% endif %}">
+        <p id="city-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="mb-3">
+        <label for="address" class="form-label">State</label>
+        <select name="state" id="state" class="form-select">
+            <option value="">- Select State - </option>
+            {% for key, val in states.items %}
+            <option value="{{ key }}"{% if admin.state == key %} selected{% endif %}>{{ val }}</option>
+            {% endfor %}
+        </select>
+        <p id="state-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="mb-4">
+        <label for="address" class="form-label">Country</label>
+        <select name="country" id="country" class="form-select">
+            <option value="" disabled>- Select Country - </option>
+            <option value="india" selected>India</option>
+        </select>
+    </div>
+    <button type="submit" id="frm-submit-btn" class="btn btn-danger mt-2 mb-5" disabled>Add Admin</button>
+</form>
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/basic/js/form-v1.js"></script>
+<script src="/static/admin/admin/js/add-admin-v1.js"></script>
+{% endblock %}

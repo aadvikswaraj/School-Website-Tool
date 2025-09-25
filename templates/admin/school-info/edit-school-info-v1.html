@@ -1,0 +1,65 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_school_info %} active{% endblock %}
+
+{% block title %}School Info{% endblock %}
+
+{% block head %}{% endblock %}
+
+{% block body %}
+<form id="frm" action="/admin/school-info/" method="post" class="container my-3" style="max-width: 1200px;">
+  {% csrf_token %}
+  <h1 class="h3 pb-2 mb-3 border-bottom">School Info</h1>
+  <div class="mb-4">
+      <label for="timing" class="form-label">School Timing<span class="ms-1 text-danger">*</span></label>
+      <textarea name="timing" id="timing" maxlength="200" cols="30" rows="3" class="form-control">{{ info.timing }}</textarea>
+      <p id="timing-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+  <div class="mb-4">
+      <label for="name" class="form-label">Phone no.<span class="ms-1 text-danger">*</span></label>
+      <input type="text" class="form-control" name="phone" id="phone" autocomplete="off" value="{{ info.phone }}">
+      <p id="phone-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+   <div class="mb-4">
+       <label for="name" class="form-label">Email Id<span class="ms-1 text-danger">*</span></label>
+       <input type="text" class="form-control" name="email" id="email" autocomplete="off" value="{{ info.email }}">
+       <p id="email-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+  <div class="mb-4">
+      <label for="name" class="form-label">Fax no.<span class="ms-1 text-danger">*</span></label>
+      <input type="text" class="form-control" name="fax" id="fax" autocomplete="off" value="{{ info.fax }}">
+      <p id="fax-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+   <div class="mb-4">
+    <label for="name" class="form-label">Pay Fees URL<span class="ms-1 text-danger">*</span></label>
+    <input type="url" class="form-control" name="pay_fees_url" id="pay-fees-url" maxlength="500" autocomplete="off" value="{{ info.pay_fees_url }}">
+    <p id="pay-fees-url-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+ </div>
+  <div class="mb-4">
+      <label for="name" class="form-label">Facebook URL</label>
+      <input type="url" class="form-control" name="facebook" id="fb" maxlength="500" autocomplete="off" value="{{ info.facebook }}">
+      <p id="fb-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+  <div class="mb-4">
+      <label for="name" class="form-label">YouTube URL</label>
+      <input type="url" class="form-control" name="youtube" id="yt" maxlength="500" autocomplete="off" value="{{ info.youtube }}">
+      <p id="yt-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+  <div class="mb-4">
+      <label for="name" class="form-label">Instagram URL</label>
+      <input type="url" class="form-control" name="instagram" id="instagram" maxlength="500" autocomplete="off" value="{{ info.instagram }}">
+      <p id="instagram-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+  <div class="mb-4">
+      <label for="name" class="form-label">Twitter URL</label>
+      <input type="url" class="form-control" name="twitter" id="twitter" maxlength="500" autocomplete="off" value="{{ info.twitter }}">
+      <p id="twitter-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+    <button type="submit" id="frm-submit-btn" class="btn btn-danger mt-2 mb-5" disabled>Update Info</button>
+</form>
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/basic/js/form-v1.js"></script>
+<script src="/static/admin/school-info/js/edit-school-info-v1.js"></script>
+{% endblock %}

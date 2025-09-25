@@ -1,0 +1,26 @@
+{% extends 'basic/basic-2-v1.html' %}
+
+{% block title %}Notice{% endblock %}
+
+{% block head_banner_title %}Notice{% endblock %}
+{% block head_banner_uri %}Notice{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/basic/css/form-v1.css">
+<link rel="stylesheet" href="/static/notices/css/notice-v1.css">
+{% endblock %}
+
+{% block body %}
+<div class="notice-cnt">
+    <h2 class="title mb-10">{{ notice.title }}</h2>
+    <p class="timestamp">Published: {{ notice.timestamp }}</p>
+    <div class="content">{{ notice.content|safe }}</div>
+    {% if notice.attachment %}
+    <a href="{{ notice.attachment }}" target="_blank" class="attachment-btn">
+        <i class="fa fa-paperclip"></i>
+    </a>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block bottom %}{% endblock %}

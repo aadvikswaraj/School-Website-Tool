@@ -1,0 +1,194 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_home %} active{% endblock %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/admin/home/css/home-v1.css">
+{% endblock %}
+
+{% block body %}
+<div class="counts-dtl-cnt d-flex flex-row flex-wrap mb-5">
+    {% if counts.admission_enquires != None %}
+    <a href="/admin/admission-enquires/?is_unread=on" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.admission_enquires }}</span>
+        <p class="title mb-0 fs-6">Unread Admission Enquires</p>
+    </a>
+    {% endif %}
+    {% if counts.contact_alerts != None %}
+    <a href="/admin/contact-alerts/?is_unread=on" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.contact_alerts }}</span>
+        <p class="title mb-0 fs-6">Unread Contact Alerts</p>
+    </a>
+    {% endif %}
+    {% if counts.static_pages != None %}
+    <a href="/admin/static-pages/?is_active=on" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.static_pages }}</span>
+        <p class="title mb-0 fs-6">Active Static Pages</p>
+    </a>
+    {% endif %}
+    {% if counts.gallary != None %}
+    <a href="/admin/gallary/?is_active=on" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.gallary }}</span>
+        <p class="title mb-0 fs-6">Active Gallary Files</p>
+    </a>
+    {% endif %}
+    {% if counts.gallary_groups != None %}
+    <a href="/admin/gallary-groups/?is_active=on" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.gallary_groups }}</span>
+        <p class="title mb-0 fs-6">Active Gallary Groups</p>
+    </a>
+    {% endif %}
+    {% if counts.notices != None %}
+    <a href="/admin/notices/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.notices }}</span>
+        <p class="title mb-0 fs-6">Notices Added (Last 30 days)</p>
+    </a>
+    {% endif %}
+    {% if counts.home_slides != None %}
+    <a href="/admin/home-slides/?is_active=on" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.home_slides }}</span>
+        <p class="title mb-0 fs-6">Active Home Slides</p>
+    </a>
+    {% endif %}
+    {% if counts.home_slides != None %}
+    <a href="/admin/admins/?is_active=on" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.admins }}</span>
+        <p class="title mb-0 fs-6">Active Admins</p>
+    </a>
+    {% endif %}
+    {% if counts.pages_views != None %}
+    <a href="/admin/pages-views/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ counts.pages_views }}</span>
+        <p class="title mb-0 fs-6">Total Pages Views (Last 30 days)</p>
+    </a>
+    {% endif %}
+</div>
+{% if pay_fees_chart %}
+<div class="pay-fees-click-chart-cnt mb-5">
+    <h3 class="h4 mb-3">Pay Fees Clicks <span class="upto-time">(Last {{ pay_fees_chart.days|length }} days)</span></h3>
+    <div class="chart-cnt">
+        <canvas id="pay-fees-chat" height="400"></canvas>
+    </div>
+</div>
+{% endif %}
+{% if admission_enquires_chart %}
+<div class="admission-enquires-chart-cnt mb-5">
+    <h3 class="h4 mb-3">Admission Enquires <span class="upto-time">(Last {{ admission_enquires_chart.days|length }} days)</span></h3>
+    <div class="chart-cnt">
+        <canvas id="admission-enquiry-chart" height="400"></canvas>
+    </div>
+</div>
+{% endif %}
+{% if contact_alerts_chart %}
+<div class="contact-alerts-chart-cnt mb-5">
+    <h3 class="h4 mb-3">Contact Alerts <span class="upto-time">(Last {{ contact_alerts_chart.days|length }} days)</span></h3>
+    <div class="chart-cnt">
+        <canvas id="contact-alerts-chart" height="400"></canvas>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/chart.js-2.9.4/Chart.min.js"></script>
+<script>
+    if (document.querySelectorAll('.counts-dtl-cnt>.item').length == 0 && !document.querySelector('#pay-fees-click-chart-cnt')
+    && !document.querySelector('#admission-enquires-chart-cnt') && !document.querySelector('#contact-alerts-chart-cnt')) {
+        document.querySelector('.counts-dtl-cnt').parentElement.innerHTML = `
+        <div class="mt-4 ms-2">
+            <h1 class="h3">Not Authorised to See Any Data!</h1>
+        </div>`;
+    }
+    {% if pay_fees_chart %}
+    new Chart(document.getElementById('pay-fees-chat'), {
+        type: 'line',
+        data: {
+            labels: {{ pay_fees_chart.days }},
+            datasets: [{
+                data: {{ pay_fees_chart.data }},
+                lineTension: 0,
+                backgroundColor: 'transparent',
+                borderColor: '#007bff',
+                borderWidth: 4,
+                pointBackgroundColor: '#007bff'
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                yAxes: [{
+                    ticks: {
+                    beginAtZero: false
+                }
+            }]
+        },
+        legend: {
+            display: false
+        }
+    }
+    });
+    {% endif %}
+    
+    {% if admission_enquires_chart %}
+    new Chart(document.getElementById('admission-enquiry-chart'), {
+        type: 'line',
+        data: {
+            labels: {{ admission_enquires_chart.days }},
+            datasets: [{
+                data: {{ admission_enquires_chart.data }},
+                lineTension: 0,
+                backgroundColor: 'transparent',
+                borderColor: '#007bff',
+                borderWidth: 4,
+                pointBackgroundColor: '#007bff'
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                yAxes: [{
+                    ticks: {
+                    beginAtZero: false
+                }
+            }]
+        },
+        legend: {
+            display: false
+        }
+    }
+    });
+    {% endif %}
+    
+    {% if contact_alerts_chart %}
+    new Chart(document.getElementById('contact-alerts-chart'), {
+        type: 'line',
+        data: {
+            labels: {{ contact_alerts_chart.days }},
+            datasets: [{
+                data: {{ contact_alerts_chart.data }},
+                lineTension: 0,
+                backgroundColor: 'transparent',
+                borderColor: '#007bff',
+                borderWidth: 4,
+                pointBackgroundColor: '#007bff'
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: {
+                yAxes: [{
+                    ticks: {
+                    beginAtZero: false
+                }
+            }]
+        },
+        legend: {
+            display: false
+        }
+    }
+    });
+    {% endif %}
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_gallary %} active{% endblock %}
+
+{% block title %}Add Gallary file{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block  body %}
+<form id="frm" action="/admin/gallary/add/" method="post" class="container my-3" style="max-width: 1200px;" enctype="multipart/form-data">
+  {% csrf_token %}
+  <h1 class="h3 pb-2 mb-3 border-bottom">Add Gallary file</h1>
+    <div class="mb-4">
+      <label for="title" class="form-label">Title<span class="ms-1 text-danger">*</span></label>
+      <input type="title" class="form-control" name="title" id="title" placeholder="Enter title" maxlength="100" autocomplete="off" value="{{ file.title }}">
+      <p id="title-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+    <div class="mb-4">
+      <label for="group" class="form-label">Gallary Group<span class="ms-1 text-danger">*</span></label>
+      <select name="group" id="group" class="form-select">
+        <option value="">- Select Group - </option>
+        {% for group in groups %}
+        <option value="{{ group.id }}"{% if file.group == group.id %} selected{% endif %}>{{ group.title }}{% if not group.is_active %} (Inactive){% endif %}</option>
+        {% endfor %}
+        </select>
+      <p id="group-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+    <div class="mb-4">
+        <label for="file" class="form-label">File<span class="ms-1 text-danger">*</span></label>
+        <input type="file" class="form-control" name="file" id="file">
+        {% if file.file %}
+        <div class="d-flex flex-row mt-1">
+          <div class="form-check me-5">
+            <input class="form-check-input" type="checkbox" name="is_delete_attachment" id="is-delete-attachment">
+            <label class="form-check-label" for="is-delete-attachment">Delete Attachment</label>
+          </div>
+          <a href="{{ file.file }}" target="_blank">View Attachment</a>
+        </div>
+        {% endif %}
+        <p id="file-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="form-check form-switch mb-4">
+        <input class="form-check-input" type="checkbox" id="is_active" name="is_active"{% if file.is_active %} checked{% endif %}>
+        <label class="form-check-label" for="is_active">Is Active</label>
+    </div>
+    <button type="submit" id="frm-submit-btn" class="btn btn-danger mt-2 mb-5" disabled>Add File</button>
+</form>
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/basic/js/form-v1.js"></script>
+<script src="/static/admin/gallary/js/edit-gallary-file-v1.js"></script>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'basic/basic-2-v1.html' %}
+
+{% block title %}Notices{% endblock %}
+
+{% block head_banner_title %}Notice{% endblock %}
+{% block head_banner_uri %}Notice{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/basic/css/form-v1.css">
+<link rel="stylesheet" href="/static/notices/css/notices-v1.css">
+{% endblock %}
+
+{% block body %}
+
+{% if notices|length %}
+<div class="notices-cnt">
+    {% for notice in notices %}
+    <a href="/notices/{{ notice.id }}/" class="notice d-block">
+        <h3 class="title">{{ notice.title }}</h3>
+        <p class="timestamp">{{ notice.timestamp }}</p>
+        <span class="read-more-btn">Read more...</span>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<h2 style="margin: 50px 0;" class="txt-center">No Notices Found</h2>
+{% endif %}
+{% endblock %}
+
+{% block bottom %}{% endblock %}

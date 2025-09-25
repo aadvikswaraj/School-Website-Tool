@@ -1,0 +1,42 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_gallary_groups %} active{% endblock %}
+
+{% block title %}Edit Gallary Group{% endblock %}
+
+{% block head %}
+{% endblock %}
+
+{% block  body %}
+<form id="frm" action="/admin/gallary-groups/edit/{{ group.id }}/" method="post" class="container my-3" style="max-width: 1200px;">
+  {% csrf_token %}
+  <h1 class="h3 pb-2 mb-3 border-bottom">Edit Gallary group</h1>
+    <div class="mb-4">
+      <label for="title" class="form-label">Title<span class="ms-1 text-danger">*</span></label>
+      <input type="title" class="form-control" name="title" id="title" placeholder="Enter title" maxlength="100" autocomplete="off" value="{{ group.title }}">
+      <p id="title-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+   <div class="mb-4">
+        <p class="text-secondary">Only for<span class="ms-1 text-danger">*</span></p>
+        <div id="only-for-cnt" class="mb-4">
+            {% for key, val in gallary_types.items %}
+            <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="only_for_{{ key }}" value="{{ key }}"{% if key in group.only_for %} checked{% endif %}>
+                <label class="form-check-label" for="only_for_{{ key }}">{{ val }}</label>
+            </div>
+            {% endfor %}
+        </div>
+        <input type="hidden" name="only_for" id="only_for">
+    </div>
+    <div class="form-check form-switch mb-4">
+        <input class="form-check-input" type="checkbox" id="is_active" name="is_active"{% if group.is_active %} checked{% endif %}>
+        <label class="form-check-label" for="is_active">Is Active</label>
+    </div>
+    <button type="submit" id="frm-submit-btn" class="btn btn-danger mt-2 mb-5" disabled>Save Group</button>
+</form>
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/basic/js/form-v1.js"></script>
+<script src="/static/admin/gallary-groups/js/edit-gallary-group-v1.js"></script>
+{% endblock %}

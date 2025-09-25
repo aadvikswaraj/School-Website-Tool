@@ -1,0 +1,95 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_notices %} active{% endblock %}
+
+{% block title %}Notices{% endblock %}
+
+{% block head %}
+{% if 'delete_notice' in login_profile.permissions or 'superadmin' in login_profile.permissions %}
+<script src="/static/admin/notices/js/manage-notices-pre-v1.js"></script>
+{% endif %}
+{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+    <h1 class="h3">Notices</h1>
+</div>
+<div class="d-flex justify-content-md-end mb-3 mt-1">
+    <a href="/admin/notices/add/" class="btn btn-danger">+ Add Notice</a>
+    <form class="d-flex ms-4" method="get" action="/admin/notices/">
+        <input class="form-control me-2" type="text" name="q" placeholder="Enter Title" value="{% if query %}{{ query }}{% endif %}"{% if not query %} required{% endif %}>
+        <button class="btn btn-danger" type="submit">Search</button>
+    </form>
+</div>
+{% if notices|length != 0 %}
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr class="border-0">
+            <th scope="col" class="border-0">ID</th>
+            <th scope="col" class="border-0">Title</th>
+            <th scope="col" class="border-0">Attachment</th>
+            <th scope="col" class="border-0">Views (Last 30 days)</th>
+            <th scope="col" class="border-0">Created At</th>
+            <th scope="col" class="border-0">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for notice in notices %}
+        <tr data-notice-id="{{ notice.id }}">
+            <td class="align-middle">{{ notice.id }}</td>
+            <td class="align-middle">{{ notice.title }}</td>
+            <td class="align-middle">
+                {% if notice.attachment %}
+                <a href="{{ notice.attachment }}" target="_blank">Open Attachment</a>
+                {% else %}
+                NA
+                {% endif %}
+            </td>
+            <td class="align-middle text-danger" data-type="views">
+                <svg x="0" y="0" viewBox="0 0 52 18" width="20px"><circle fill="#3392f3" stroke="none" cx="6" cy="9" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.1"></animate></circle><circle fill="#3392f3" stroke="none" cx="26" cy="9" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.2"></animate></circle><circle fill="#3392f3" stroke="none" cx="46" cy="9" r="6"><animate attributeName="opacity" dur="1s" values="0;1;0" repeatCount="indefinite" begin="0.3"></animate></circle></svg>
+                <script>get_notice_views({{ notice.id }});</script>
+            </td>
+            <td class="align-middle">{{ notice.timestamp }}</td>
+            <td class="align-middle">
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle text-black p-1" href="javascript:void(0);" role="button" data-bs-toggle="dropdown" aria-expanded="false">Actions</a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        {% if 'edit_notice' in login_profile.permissions or 'superadmin' in login_profile.permissions %}
+                        <li><a class="dropdown-item" href="/admin/notices/edit/{{ notice.id }}/">Edit</a></li>
+                        {% endif %}
+                        <li><a class="dropdown-item" href="/admin/notices/preview/{{ notice.id }}/">Preview</a></li>
+                        {% if 'delete_notice' in login_profile.permissions or 'superadmin' in login_profile.permissions %}
+                        <li><button class="dropdown-item" onclick="delete_notice({{ notice.id }}, this);">Delete</button></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="d-flex flex-row justify-content-end">
+    {% if previous_page <= 0 %}
+    <a href="javascript:void();" class="btn btn-outline-primary rounded-0 border-end-0 disabled">Previous</a>
+    {% else %}
+    <a href="/dashboard/notices/?page={{ previous_page }}{% if query %}&q={{ query }}{% endif %}" class="btn btn-outline-primary rounded-0 border-end-0 disabled">Previous</a>
+    {% endif %}
+    <a href="" class="btn btn-primary rounded-0">{{ page }}</a>
+    {% if next_page >= no_of_pages %}
+    <a href="javascript:void();" class="btn btn-outline-primary rounded-0 disabled">Next</a>
+    {% else %}
+    <a href="/dashboard/notices/?page={{ next_page }}{% if query %}&q={{ query }}{% endif %}" class="btn btn-outline-primary rounded-0 disabled">Next</a>
+    {% endif %}
+</div>
+{% else %}
+
+{% if query %}
+<h3 class="h4 text-center mt-5 text-secondary">No results found for "{{ query }}"</h3>
+{% else %}
+<h3 class="h4 text-center mt-5 text-secondary">No data available</h3>
+{% endif %}
+
+{% endif %}
+{% endblock %}
+
+{% block  bottom %}{% endblock %}

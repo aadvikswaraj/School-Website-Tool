@@ -1,0 +1,47 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_contact_alerts %} active{% endblock %}
+
+{% block title %}Preview Contact alert{% endblock %}
+
+{% block head %}
+<style>
+    .fw-500{
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<h1 class="h3 pb-2 my-3 border-bottom">Preview Contact alert</h1>
+<div class="fs-6 mb-3">
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">User Profile :-</span><a class="link-secondary fs-6 ps-1" target="_blank" href="/dashboard/users/preview/{{ accident.user__id }}/">View Profile</a></p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Address :-</span>{{ accident.address }}<a class="link-secondary fs-6 ms-1 ps-1" target="_blank" href="{{ accident.map_link }}">View Map</a></p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Location type :-</span>{{ accident.location_type }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">IP Address :-</span>{{ accident.ip }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Latitude :-</span>{{ accident.latitude }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Longitude :-</span>{{ accident.longitude }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Phone Drop Alert :-</span><a class="link-secondary fs-6 ps-1" target="_blank" href="/dashboard/drop-alerts/preview/{{ accident.phone_drop__id }}/">View Drop</a></p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Is Ambulance Informed :-</span>
+    {% if accident.is_ambulance_informed %}
+    <img src="/static/imgs/icons/icon-yes.svg" alt="Yes">
+    {% else %}
+    <img src="/static/imgs/icons/icon-no.svg" alt="No">
+    {% endif %}
+    </p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Is Police Informed :-</span>
+    {% if accident.is_police_informed %}
+    <img src="/static/imgs/icons/icon-yes.svg" alt="Yes">
+    {% else %}
+    <img src="/static/imgs/icons/icon-no.svg" alt="No">
+    {% endif %}
+    </p>
+    <p class="mb-4 pb-3 border-bottom"><span class="me-2 fw-500">Waited Time :-</span>{% if accident.waited_time %}{{ accident.waited_time }}{% else %}-{% endif %} minute{% if accident.waited_time > 1 %}s{% endif %}</p>
+    <p class="mb-4 pb-3 border-bottom"><span class="me-2 fw-500">Accident Time :-</span>{{ accident.accident_time }}</p>
+</div>
+
+<a href="/dashboard/accidents/" class="btn btn-danger mb-5">Back</a>
+
+{% endblock %}
+
+{% block  bottom %}{% endblock %}

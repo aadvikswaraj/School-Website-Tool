@@ -1,0 +1,115 @@
+{% extends 'basic/basic-1-v1.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block head %}
+<meta name="description" content="B.D. Public School, Affiliated to CBSE, is run under the aegis of Budha Vikash Samiti. The zenith which the school has been able to reach is largely due to the untiring effort and devotion of Shri Sheo Bihari Roy whose services the school still enjoys as its Director. Some eminent educationists, like Dr. D.N. Mishra (Rtd. Prof., Patna University, Patna) who out of a sense of devotion to the cause of education, spare some time regularly, to guide the students. The school is headed by an eminent Principal, Smt. Madhwi Kumari, who is an academician and sustains the students as a mother.">
+<meta property="og:title" content="B.D. Public School, Affiliated to CBSE, is run under the aegis of Budha Vikash Samiti. The zenith which the school has been able to reach is largely due to the untiring effort and devotion of Shri Sheo Bihari Roy whose services the school still enjoys as its Director. Some eminent educationists, like Dr. D.N. Mishra (Rtd. Prof., Patna University, Patna) who out of a sense of devotion to the cause of education, spare some time regularly, to guide the students. The school is headed by an eminent Principal, Smt. Madhwi Kumari, who is an academician and sustains the students as a mother.">
+{% if slides|length != 0 or notices|length != 0 or gallary|length != 0 %}
+<link rel="stylesheet" href="/static/owlcarousel/css/owl.carousel.min.css">
+<link rel="stylesheet" href="/static/owlcarousel/css/owl.theme.default.min.css">
+{% endif %}
+<link rel="stylesheet" href="/static/home/css/home-v1.css">
+<script>
+    function open_slider_link(url, target_blank) {
+        if (url !== '') {
+            if (target_blank === true) {
+                window.open(url, '_blank');
+            }
+            else{
+                window.open(url, '_parent');
+            };
+        };
+    };
+</script>
+{% endblock %}
+
+{% block body %}
+{% if slides|length != 0 %}
+<div id="main-slider" class="owl-carousel owl-theme main-slider">
+    {% for slide in slides %}
+    <div class="slide d-flex fd-row a-center j-center{% if slide.url %} c-pointer{% endif %}" onclick="open_slider_link('{{ slide.url }}', {{ slide.target_blank|lower }});">
+        <img src="{{ slide.image }}" alt="{{ slide.title }}">
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+<div class="welcome m-auto">
+    <h1 class="basic-title">Welcome to B.D. Public School</h1>
+    <div class="content d-flex fd-row">
+        <p><strong>B.D. Public School</strong>, Affiliated to <strong>CBSE</strong>, is run under the aegis of Budha Vikash Samiti. The zenith which the school has been able to reach is largely due to the untiring effort and devotion of Shri Sheo Bihari Roy whose services  the school still enjoys as its Director. Some eminent educationists, like <strong>Dr. D.N. Mishra</strong> (Rtd. Prof., Patna University, Patna) who out of a sense of devotion to the cause of education, spare some time regularly,  to guide the students. The school is headed by an eminent Principal, Smt. Madhwi Kumari, who is an academician and sustains the students as a mother. <br> <a href="/aims.html">Read More</a></p>
+        <img src="static/imgs/school.png" alt="School">
+    </div>
+</div>
+<div class="facilities-cnt">
+    <h2 class="basic-title">Facilities</h2>
+    <div class="facilities d-flex fd-row f-wrap m-auto">
+        <div class="facility">
+            <span class="count">92</span>
+            <span class="title">Total No.of Rooms</span>
+        </div>
+        <div class="facility">
+            <span class="count">08</span>
+            <span class="title">Total No.of Laboratories</span>
+        </div>
+        <div class="facility">
+            <span class="count">02</span>
+            <span class="title">Total No.of Libraries</span>
+        </div>
+        <div class="facility">
+            <span class="count">34</span>
+            <span class="title">Total No.of Digital Classroom</span>
+        </div>
+    </div>
+</div>
+{% if notices|length != 0 %}
+<div class="notices-cnt m-auto">
+    <h2 class="basic-title">Notice Board</h2>
+    <div id="notices" class="owl-carousel owl-theme notices">
+        {% for notice in notices %}
+        <a href="/notices/{{ notice.id }}/" class="notice d-iblock bx-bb">
+            <p class="title">{{ notice.title }}</p>
+            <p class="timestamp">{{ notice.timestamp }}</p>
+            <span class="read-more-btn d-iblock">Read more</span>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% if gallary|length != 0 %}
+<div class="gallary-cnt">
+    <h2 class="basic-title">Gallary</h2>
+    <div id="gallary" class="owl-carousel owl-theme gallary m-auto">
+        {% for file in gallary %}
+        <div class="photo d-flex fd-row a-center j-center">
+            <img src="{{ file.file }}" alt="">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/jquery/2.2.4/jquery.min.js"></script>
+<script src="/static/owlcarousel/js/owl.carousel.min.js"></script>
+<script>
+    {% if slides|length != 0 %}
+    {% if gallary|length != 0 %}
+    $('#gallary').owlCarousel({
+    loop: false, 
+    margin:15,
+    items:1,
+    dots:true,
+    nav:true,
+    mouseDrag:true,
+    autoplay:false,
+    responsiveClass: true,
+    responsive:{
+        1200:{
+            items:4
+        }
+    }});
+    {% endif %}
+</script>
+{% endblock %}

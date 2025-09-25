@@ -1,0 +1,43 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block title %}Pages Views{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="/static/admin/pages-views/css/pages-views-v1.css">
+{% endblock %}
+
+{% block body %}
+<div class="counts-dtl-cnt d-flex flex-row flex-wrap mb-5">
+    <a href="/admin/pages-views/home/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ views.home }}</span>
+        <p class="title mb-0 fs-6">Home Views (Last 30 days)</p>
+    </a>
+    <a href="/admin/pages-views/static/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ views.static_pages }}</span>
+        <p class="title mb-0 fs-6">Total Static Pages Views (Last 30 days)</p>
+    </a>
+    <a href="/admin/pages-views/gallary/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ views.gallary }}</span>
+        <p class="title mb-0 fs-6">Gallary Views (Last 30 days)</p>
+    </a>
+    <a href="/admin/pages-views/admission_enquiry/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ views.admission_enquiry }}</span>
+        <p class="title mb-0 fs-6">Admission Enquiry Views (Last 30 days)</p>
+    </a>
+    <a href="/admin/pages-views/contact/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ views.contact }}</span>
+        <p class="title mb-0 fs-6">Contact Views (Last 30 days)</p>
+    </a>
+    <a href="/admin/pages-views/notices/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ views.notices }}</span>
+        <p class="title mb-0 fs-6">Notices Views (Last 30 days)</p>
+    </a>
+    <a href="/admin/pages-views/notice/" class="item text-center p-2 text-decoration-none bg-primary text-white rounded">
+        <span class="count fs-2">{{ views.notice }}</span>
+        <p class="title mb-0 fs-6">Notice Page Views (Last 30 days)</p>
+    </a>
+</div>
+{% endblock %}
+
+{% block bottom %}
+{% endblock %}

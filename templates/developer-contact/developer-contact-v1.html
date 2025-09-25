@@ -1,0 +1,43 @@
+{% extends 'basic/basic-1-v1.html' %}
+
+{% block title %}Developer Contact{% endblock %}
+{% block head %}
+<style>
+.contact-info{
+    border: 1px solid #d0d0d0;
+    padding: 12px 15px;
+    border-radius: 4px;
+    width: 325px;
+    box-shadow: 0px 1px 4px 0.1px rgba(0,0,0,0.15);
+    transition: box-shadow 0.1s ease-in;
+    margin: 60px auto 80px auto;
+}
+.contact-info:hover{
+    box-shadow: 0px 1px 7px 0.1px rgba(0,0,0,0.2);
+}
+.contact-info>.head{
+    font-weight: 500;
+    font-size: 22px;
+}
+.contact-info>ul>li{
+    line-height: 28px;
+    margin-bottom: 3px;
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="contact-info">
+    <h3 class="head mb-10">Developer Contact</h3>
+    <ul class="ls-none">
+        <li><b class="fw500">Aadvik Swaraj</b></li>
+        <li>Phone :- <a href="tel:9693031342">9693031342</a></li>
+        <li>Alternate Phone :- <a href="tel:8210780746">8210780746</a></li>
+        <li>E-Mail :- <a href="mailto:aadvikswaraj7788@gmail.com">aadvikswaraj7788@gmail.com</a></li>
+    </ul>
+</div>
+{% endblock %}
+
+{% block bottom %}
+
+{% endblock %}

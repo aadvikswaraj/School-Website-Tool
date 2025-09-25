@@ -1,0 +1,27 @@
+System Requirements :- Python 3, MySQL DataBase
+
+Project Setup Steps :-
+1.) In bdps > .env file change DB Connection Details
+
+2.) Open Folder in Terminal and run following commands (one by one) :-
+    a.) pip install virtualenv (requires internet)
+    b.) virtualenv env (creating a virtual enviroment)
+    c.) .\env\Scripts\activate (activating virtual enviroment)
+    d.) pip install -r .\requirements.txt (installing required packages in enviroment)
+    e.) python manage.py makemigrations (creating DB migrations files)
+    e.) python manage.py migrate (creating DB tables)
+
+    
+Project Running Steps :- 
+1.) Open Folder in Terminal and run following commands (one by one) :-
+    a.) .\env\Scripts\activate (activating virtual enviroment)
+    b.) python manage.py runserver (running project)
+    c.) open 127.0.0.1:8000 in browser to see website
+
+Website Root URL :- 127.0.0.1:8000
+Website Admin Root URL :- 127.0.0.1:8000/admin/
+
+For first Login in Admin Panel with No Users Use 
+(Warning- Don't share it with anyone and use it only when no admins in DB, this user have superadmin permission) :-
+Username :- root
+Password :- QjenX3482

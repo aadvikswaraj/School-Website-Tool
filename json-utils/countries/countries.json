@@ -1,0 +1,1212 @@
+{
+    "af": {
+        "name": "Afghanistan",
+        "dial_code": "93",
+        "flag": "afghanistan.svg"
+    },
+    "al": {
+        "name": "Albania",
+        "dial_code": "335",
+        "flag": "albania.svg"
+    },
+    "dz": {
+        "name": "Algeria",
+        "dial_code": "213",
+        "flag": "algeria.svg"
+    },
+    "as": {
+        "name": "American Samoa",
+        "dial_code": "684",
+        "flag": "american-samoa.svg"
+    },
+    "ad": {
+        "name": "Andorra",
+        "dial_code": "376",
+        "flag": "andorra.svg"
+    },
+    "ao": {
+        "name": "Angola",
+        "dial_code": "244",
+        "flag": "angola.svg"
+    },
+    "ai": {
+        "name": "Anguilla",
+        "dial_code": "264",
+        "flag": "anguilla.svg"
+    },
+    "aq": {
+        "name": "Antarctica",
+        "dial_code": "672",
+        "flag": "antarctica.svg"
+    },
+    "ag": {
+        "name": "Antigua and Barbuda",
+        "dial_code": "268",
+        "flag": "antigua-and-barbuda.svg"
+    },
+    "ar": {
+        "name": "Argentina",
+        "dial_code": "54",
+        "flag": "argentina.svg"
+    },
+    "am": {
+        "name": "Armenia",
+        "dial_code": "374",
+        "flag": "armenia.svg"
+    },
+    "aw": {
+        "name": "Aruba",
+        "dial_code": "297",
+        "flag": "aruba.svg"
+    },
+    "au": {
+        "name": "Australia",
+        "dial_code": "61",
+        "flag": "australia.svg"
+    },
+    "at": {
+        "name": "Austria",
+        "dial_code": "43",
+        "flag": "austria.svg"
+    },
+    "az": {
+        "name": "Azerbaijan",
+        "dial_code": "994",
+        "flag": "azerbaijan.svg"
+    },
+    "bs": {
+        "name": "Bahamas",
+        "dial_code": "242",
+        "flag": "bahamas.svg"
+    },
+    "bh": {
+        "name": "Bahrain",
+        "dial_code": "973",
+        "flag": "bahrain.svg"
+    },
+    "bd": {
+        "name": "Bangladesh",
+        "dial_code": "880",
+        "flag": "bangladesh.svg"
+    },
+    "bb": {
+        "name": "Barbados",
+        "dial_code": "246",
+        "flag": "barbados.svg"
+    },
+    "by": {
+        "name": "Belarus",
+        "dial_code": "375",
+        "flag": "belarus.svg"
+    },
+    "be": {
+        "name": "Belgium",
+        "dial_code": "32",
+        "flag": "belgium.svg"
+    },
+    "bz": {
+        "name": "Belize",
+        "dial_code": "501",
+        "flag": "belize.svg"
+    },
+    "bj": {
+        "name": "Benin",
+        "dial_code": "229",
+        "flag": "benin.svg"
+    },
+    "bm": {
+        "name": "Bermuda",
+        "dial_code": "441",
+        "flag": "bermuda.svg"
+    },
+    "bt": {
+        "name": "Bhutan",
+        "dial_code": "975",
+        "flag": "bhutan.svg"
+    },
+    "bo": {
+        "name": "Bolivia",
+        "dial_code": "591",
+        "flag": "bolivia.svg"
+    },
+    "ba": {
+        "name": "Bosnia and Herzegowina",
+        "dial_code": "387",
+        "flag": "bosnia-and-herzegowina.svg"
+    },
+    "bw": {
+        "name": "Botswana",
+        "dial_code": "267",
+        "flag": "botswana.svg"
+    },
+    "bv": {
+        "name": "Bouvet Island",
+        "dial_code": "47",
+        "flag": "bouvet-island.svg"
+    },
+    "br": {
+        "name": "Brazil",
+        "dial_code": "55",
+        "flag": "brazil.svg"
+    },
+    "io": {
+        "name": "British Indian Ocean Territory",
+        "dial_code": "246",
+        "flag": "british-indian-ocean-territory.svg"
+    },
+    "bn": {
+        "name": "Brunei Darussalam",
+        "dial_code": "673",
+        "flag": "brunei-darussalam.svg"
+    },
+    "bg": {
+        "name": "Bulgaria",
+        "dial_code": "359",
+        "flag": "bulgaria.svg"
+    },
+    "bf": {
+        "name": "Burkina Faso",
+        "dial_code": "226",
+        "flag": "burkina-faso.svg"
+    },
+    "bi": {
+        "name": "Burundi",
+        "dial_code": "257",
+        "flag": "burundi.svg"
+    },
+    "kh": {
+        "name": "Cambodia",
+        "dial_code": "855",
+        "flag": "cambodia.svg"
+    },
+    "cm": {
+        "name": "Cameroon",
+        "dial_code": "237",
+        "flag": "cameroon.svg"
+    },
+    "ca": {
+        "name": "Canada",
+        "dial_code": "1",
+        "flag": "canada.svg"
+    },
+    "cv": {
+        "name": "Cape Verde",
+        "dial_code": "238",
+        "flag": "cape-verde.svg"
+    },
+    "ky": {
+        "name": "Cayman Islands",
+        "dial_code": "345",
+        "flag": "cayman-islands.svg"
+    },
+    "cf": {
+        "name": "Central African Republic",
+        "dial_code": "236",
+        "flag": "central-african-republic.svg"
+    },
+    "td": {
+        "name": "Chad",
+        "dial_code": "235",
+        "flag": "chad.svg"
+    },
+    "cl": {
+        "name": "Chile",
+        "dial_code": "56",
+        "flag": "chile.svg"
+    },
+    "cn": {
+        "name": "China",
+        "dial_code": "86",
+        "flag": "china.svg"
+    },
+    "cx": {
+        "name": "Christmas Island",
+        "dial_code": "61",
+        "flag": "christmas-island.svg"
+    },
+    "cc": {
+        "name": "Cocos (Keeling) Islands",
+        "dial_code": "61",
+        "flag": "cocos-islands.svg"
+    },
+    "co": {
+        "name": "Colombia",
+        "dial_code": "57",
+        "flag": "colombia.svg"
+    },
+    "km": {
+        "name": "Comoros",
+        "dial_code": "269",
+        "flag": "comoros.svg"
+    },
+    "cg": {
+        "name": "Congo",
+        "dial_code": "242",
+        "flag": "congo.svg"
+    },
+    "ck": {
+        "name": "Cook Islands",
+        "dial_code": "682",
+        "flag": "cook-islands.svg"
+    },
+    "cr": {
+        "name": "Costa Rica",
+        "dial_code": "506",
+        "flag": "costa-rica.svg"
+    },
+    "ci": {
+        "name": "Cote D'Ivoire",
+        "dial_code": "225",
+        "flag": "cote-d-ivoire.svg"
+    },
+    "hr": {
+        "name": "Croatia",
+        "dial_code": "385",
+        "flag": "croatia.svg"
+    },
+    "cu": {
+        "name": "Cuba",
+        "dial_code": "53",
+        "flag": "cuba.svg"
+    },
+    "cy": {
+        "name": "Cyprus",
+        "dial_code": "357",
+        "flag": "cyprus.svg"
+    },
+    "cz": {
+        "name": "Czech Republic",
+        "dial_code": "420",
+        "flag": "czech-republic.svg"
+    },
+    "dk": {
+        "name": "Denmark",
+        "dial_code": "45",
+        "flag": "denmark.svg"
+    },
+    "dj": {
+        "name": "Djibouti",
+        "dial_code": "253",
+        "flag": "djibouti.svg"
+    },
+    "dm": {
+        "name": "Dominica",
+        "dial_code": "767",
+        "flag": "dominica.svg"
+    },
+    "do": {
+        "name": "Dominican Republic",
+        "dial_code": "809",
+        "flag": "dominican-republic.svg"
+    },
+    "tp": {
+        "name": "East Timor",
+        "dial_code": "670",
+        "flag": "east-timor.svg"
+    },
+    "ec": {
+        "name": "Ecuador",
+        "dial_code": "593",
+        "flag": "ecuador.svg"
+    },
+    "eg": {
+        "name": "Egypt",
+        "dial_code": "20",
+        "flag": "egypt.svg"
+    },
+    "sv": {
+        "name": "El Salvador",
+        "dial_code": "503",
+        "flag": "el-salvador.svg"
+    },
+    "gq": {
+        "name": "Equatorial Guinea",
+        "dial_code": "240",
+        "flag": "equatorial-guinea.svg"
+    },
+    "er": {
+        "name": "Eritrea",
+        "dial_code": "291",
+        "flag": "eritrea.svg"
+    },
+    "ee": {
+        "name": "Estonia",
+        "dial_code": "372",
+        "flag": "estonia.svg"
+    },
+    "et": {
+        "name": "Ethiopia",
+        "dial_code": "251",
+        "flag": "ethiopia.svg"
+    },
+    "fk": {
+        "name": "Falkland Islands (Malvinas)",
+        "dial_code": "500",
+        "flag": "falkland-islands.svg"
+    },
+    "fo": {
+        "name": "Faroe Islands",
+        "dial_code": "298",
+        "flag": "faroe-islands.svg"
+    },
+    "fj": {
+        "name": "Fiji",
+        "dial_code": "679",
+        "flag": "fiji.svg"
+    },
+    "fi": {
+        "name": "Finland",
+        "dial_code": "358",
+        "flag": "finland.svg"
+    },
+    "fr": {
+        "name": "France",
+        "dial_code": "33",
+        "flag": "france.svg"
+    },
+    "fx": {
+        "name": "France, Metropolitan",
+        "dial_code": "590",
+        "flag": "france-metropolitan.svg"
+    },
+    "gf": {
+        "name": "French Guiana",
+        "dial_code": "594",
+        "flag": "french-guiana.svg"
+    },
+    "pf": {
+        "name": "French Polynesia",
+        "dial_code": "689",
+        "flag": "french-polynesia.svg"
+    },
+    "tf": {
+        "name": "French Southern Territories",
+        "dial_code": "590",
+        "flag": "french-southern-territories.svg"
+    },
+    "ga": {
+        "name": "Gabon",
+        "dial_code": "241",
+        "flag": "gabon.svg"
+    },
+    "gm": {
+        "name": "Gambia",
+        "dial_code": "220",
+        "flag": "gambia.svg"
+    },
+    "ge": {
+        "name": "Georgia",
+        "dial_code": "995",
+        "flag": "georgia.svg"
+    },
+    "de": {
+        "name": "Germany",
+        "dial_code": "49",
+        "flag": "germany.svg"
+    },
+    "gh": {
+        "name": "Ghana",
+        "dial_code": "233",
+        "flag": "ghana.svg"
+    },
+    "gi": {
+        "name": "Gibraltar",
+        "dial_code": "350",
+        "flag": "gibraltar.svg"
+    },
+    "gr": {
+        "name": "Greece",
+        "dial_code": "30",
+        "flag": "greece.svg"
+    },
+    "gl": {
+        "name": "Greenland",
+        "dial_code": "299",
+        "flag": "greenland.svg"
+    },
+    "gd": {
+        "name": "Grenada",
+        "dial_code": "809",
+        "flag": "grenada.svg"
+    },
+    "gp": {
+        "name": "Guadeloupe",
+        "dial_code": "590",
+        "flag": "guadeloupe.svg"
+    },
+    "gu": {
+        "name": "Guam",
+        "dial_code": "1",
+        "flag": "guam.svg"
+    },
+    "gt": {
+        "name": "Guatemala",
+        "dial_code": "502",
+        "flag": "guatemala.svg"
+    },
+    "gn": {
+        "name": "Guinea",
+        "dial_code": "224",
+        "flag": "guinea.svg"
+    },
+    "gw": {
+        "name": "Guinea-bissau",
+        "dial_code": "245",
+        "flag": "guinea-bissau.svg"
+    },
+    "gy": {
+        "name": "Guyana",
+        "dial_code": "592",
+        "flag": "guyana.svg"
+    },
+    "ht": {
+        "name": "Haiti",
+        "dial_code": "509",
+        "flag": "haiti.svg"
+    },
+    "hm": {
+        "name": "Heard and Mc Donald Islands",
+        "dial_code": "61",
+        "flag": "heard-and-mc-donald-islands.svg"
+    },
+    "hn": {
+        "name": "Honduras",
+        "dial_code": "504",
+        "flag": "honduras.svg"
+    },
+    "hk": {
+        "name": "Hong Kong",
+        "dial_code": "852",
+        "flag": "hong-kong.svg"
+    },
+    "hu": {
+        "name": "Hungary",
+        "dial_code": "36",
+        "flag": "hungary.svg"
+    },
+    "is": {
+        "name": "Iceland",
+        "dial_code": "354",
+        "flag": "iceland.svg"
+    },
+    "in": {
+        "name": "India",
+        "dial_code": "91",
+        "flag": "india.svg"
+    },
+    "id": {
+        "name": "Indonesia",
+        "dial_code": "62",
+        "flag": "indonesia.svg"
+    },
+    "ir": {
+        "name": "Iran (Islamic Republic of)",
+        "dial_code": "98",
+        "flag": "iran.svg"
+    },
+    "iq": {
+        "name": "Iraq",
+        "dial_code": "964",
+        "flag": "iraq.svg"
+    },
+    "ie": {
+        "name": "Ireland",
+        "dial_code": "353",
+        "flag": "ireland.svg"
+    },
+    "il": {
+        "name": "Israel",
+        "dial_code": "972",
+        "flag": "israel.svg"
+    },
+    "it": {
+        "name": "Italy",
+        "dial_code": "39",
+        "flag": "italy.svg"
+    },
+    "jm": {
+        "name": "Jamaica",
+        "dial_code": "876",
+        "flag": "jamaica.svg"
+    },
+    "jp": {
+        "name": "Japan",
+        "dial_code": "81",
+        "flag": "japan.svg"
+    },
+    "jo": {
+        "name": "Jordan",
+        "dial_code": "962",
+        "flag": "jordan.svg"
+    },
+    "kz": {
+        "name": "Kazakhstan",
+        "dial_code": "7",
+        "flag": "kazakhstan.svg"
+    },
+    "ke": {
+        "name": "Kenya",
+        "dial_code": "254",
+        "flag": "kenya.svg"
+    },
+    "ki": {
+        "name": "Kiribati",
+        "dial_code": "686",
+        "flag": "kiribati.svg"
+    },
+    "kp": {
+        "name": "Korea, Democratic People's Republic of",
+        "dial_code": "850",
+        "flag": "korea-democratic-peoples-republic-of.svg"
+    },
+    "kr": {
+        "name": "Korea, Republic of",
+        "dial_code": "82",
+        "flag": "korea-republic-of.svg"
+    },
+    "kw": {
+        "name": "Kuwait",
+        "dial_code": "965",
+        "flag": "kuwait.svg"
+    },
+    "kg": {
+        "name": "Kyrgyzstan",
+        "dial_code": "7",
+        "flag": "kyrgyzstan.svg"
+    },
+    "la": {
+        "name": "Lao People's Democratic Republic",
+        "dial_code": "856",
+        "flag": "lao-peoples-democratic-republic.svg"
+    },
+    "lv": {
+        "name": "Latvia",
+        "dial_code": "371",
+        "flag": "latvia.svg"
+    },
+    "lb": {
+        "name": "Lebanon",
+        "dial_code": "961",
+        "flag": "lebanon.svg"
+    },
+    "ls": {
+        "name": "Lesotho",
+        "dial_code": "266",
+        "flag": "lesotho.svg"
+    },
+    "lr": {
+        "name": "Liberia",
+        "dial_code": "231",
+        "flag": "liberia.svg"
+    },
+    "ly": {
+        "name": "Libya",
+        "dial_code": "218",
+        "flag": "libya.svg"
+    },
+    "li": {
+        "name": "Liechtenstein",
+        "dial_code": "423",
+        "flag": "liechtenstein.svg"
+    },
+    "lt": {
+        "name": "Lithuania",
+        "dial_code": "370",
+        "flag": "lithuania.svg"
+    },
+    "lu": {
+        "name": "Luxembourg",
+        "dial_code": "352",
+        "flag": "luxembourg.svg"
+    },
+    "mo": {
+        "name": "Macau",
+        "dial_code": "853",
+        "flag": "macau.svg"
+    },
+    "mk": {
+        "name": "Macedonia, The Former Yugoslav Republic of",
+        "dial_code": "389",
+        "flag": "macedonia-the-former-yugoslav-republic-of.svg"
+    },
+    "mg": {
+        "name": "Madagascar",
+        "dial_code": "261",
+        "flag": "madagascar.svg"
+    },
+    "mw": {
+        "name": "Malawi",
+        "dial_code": "265",
+        "flag": "malawi.svg"
+    },
+    "my": {
+        "name": "Malaysia",
+        "dial_code": "60",
+        "flag": "malaysia.svg"
+    },
+    "mv": {
+        "name": "Maldives",
+        "dial_code": "960",
+        "flag": "maldives.svg"
+    },
+    "ml": {
+        "name": "Mali",
+        "dial_code": "223",
+        "flag": "mali.svg"
+    },
+    "mt": {
+        "name": "Malta",
+        "dial_code": "356",
+        "flag": "malta.svg"
+    },
+    "mh": {
+        "name": "Marshall Islands",
+        "dial_code": "692",
+        "flag": "marshall-islands.svg"
+    },
+    "mq": {
+        "name": "Martinique",
+        "dial_code": "596",
+        "flag": "martinique.svg"
+    },
+    "mr": {
+        "name": "Mauritania",
+        "dial_code": "222",
+        "flag": "mauritania.svg"
+    },
+    "mu": {
+        "name": "Mauritius",
+        "dial_code": "230",
+        "flag": "mauritius.svg"
+    },
+    "yt": {
+        "name": "Mayotte",
+        "dial_code": "269",
+        "flag": "mayotte.svg"
+    },
+    "mx": {
+        "name": "Mexico",
+        "dial_code": "52",
+        "flag": "mexico.svg"
+    },
+    "fm": {
+        "name": "Micronesia, Federated States of",
+        "dial_code": "691",
+        "flag": "micronesia-federated-states-of.svg"
+    },
+    "md": {
+        "name": "Moldova, Republic of",
+        "dial_code": "373",
+        "flag": "moldova-republic-of.svg"
+    },
+    "mc": {
+        "name": "Monaco",
+        "dial_code": "377",
+        "flag": "monaco.svg"
+    },
+    "mn": {
+        "name": "Mongolia",
+        "dial_code": "976",
+        "flag": "mongolia.svg"
+    },
+    "me": {
+        "name": "Montenegro",
+        "dial_code": "382",
+        "flag": "montenegro.svg"
+    },
+    "ms": {
+        "name": "Montserrat",
+        "dial_code": "664",
+        "flag": "montserrat.svg"
+    },
+    "ma": {
+        "name": "Morocco",
+        "dial_code": "212",
+        "flag": "morocco.svg"
+    },
+    "mz": {
+        "name": "Mozambique",
+        "dial_code": "258",
+        "flag": "mozambique.svg"
+    },
+    "mm": {
+        "name": "Myanmar",
+        "dial_code": "95",
+        "flag": "myanmar.svg"
+    },
+    "na": {
+        "name": "Namibia",
+        "dial_code": "264",
+        "flag": "namibia.svg"
+    },
+    "nr": {
+        "name": "Nauru",
+        "dial_code": "674",
+        "flag": "nauru.svg"
+    },
+    "np": {
+        "name": "Nepal",
+        "dial_code": "977",
+        "flag": "nepal.svg"
+    },
+    "nl": {
+        "name": "Netherlands",
+        "dial_code": "31",
+        "flag": "netherlands.svg"
+    },
+    "an": {
+        "name": "Netherlands Antilles",
+        "dial_code": "599",
+        "flag": "netherlands-antilles.svg"
+    },
+    "nc": {
+        "name": "New Caledonia",
+        "dial_code": "687",
+        "flag": "new-caledonia.svg"
+    },
+    "nz": {
+        "name": "New Zealand",
+        "dial_code": "64",
+        "flag": "new-zealand.svg"
+    },
+    "ni": {
+        "name": "Nicaragua",
+        "dial_code": "505",
+        "flag": "nicaragua.svg"
+    },
+    "ne": {
+        "name": "Niger",
+        "dial_code": "227",
+        "flag": "niger.svg"
+    },
+    "ng": {
+        "name": "Nigeria",
+        "dial_code": "234",
+        "flag": "nigeria.svg"
+    },
+    "nu": {
+        "name": "Niue",
+        "dial_code": "683",
+        "flag": "niue.svg"
+    },
+    "nf": {
+        "name": "Norfolk Island",
+        "dial_code": "672",
+        "flag": "norfolk-island.svg"
+    },
+    "mp": {
+        "name": "Northern Mariana Islands",
+        "dial_code": "670",
+        "flag": "northern-mariana-islands.svg"
+    },
+    "no": {
+        "name": "Norway",
+        "dial_code": "47",
+        "flag": "norway.svg"
+    },
+    "om": {
+        "name": "Oman",
+        "dial_code": "968",
+        "flag": "oman.svg"
+    },
+    "pk": {
+        "name": "Pakistan",
+        "dial_code": "92",
+        "flag": "pakistan.svg"
+    },
+    "pw": {
+        "name": "Palau",
+        "dial_code": "680",
+        "flag": "palau.svg"
+    },
+    "pa": {
+        "name": "Panama",
+        "dial_code": "507",
+        "flag": "panama.svg"
+    },
+    "pg": {
+        "name": "Papua New Guinea",
+        "dial_code": "675",
+        "flag": "papua-new-guinea.svg"
+    },
+    "py": {
+        "name": "Paraguay",
+        "dial_code": "595",
+        "flag": "paraguay.svg"
+    },
+    "pe": {
+        "name": "Peru",
+        "dial_code": "51",
+        "flag": "peru.svg"
+    },
+    "ph": {
+        "name": "Philippines",
+        "dial_code": "63",
+        "flag": "philippines.svg"
+    },
+    "pn": {
+        "name": "Pitcairn",
+        "dial_code": "872",
+        "flag": "pitcairn.svg"
+    },
+    "pl": {
+        "name": "Poland",
+        "dial_code": "48",
+        "flag": "poland.svg"
+    },
+    "pt": {
+        "name": "Portugal",
+        "dial_code": "351",
+        "flag": "portugal.svg"
+    },
+    "pr": {
+        "name": "Puerto Rico",
+        "dial_code": "787",
+        "flag": "puerto.svg"
+    },
+    "qa": {
+        "name": "Qatar",
+        "dial_code": "974",
+        "flag": "qatar.svg"
+    },
+    "re": {
+        "name": "Reunion",
+        "dial_code": "262",
+        "flag": "reunion.svg"
+    },
+    "ro": {
+        "name": "Romania",
+        "dial_code": "40",
+        "flag": "romania.svg"
+    },
+    "ru": {
+        "name": "Russia",
+        "dial_code": "7",
+        "flag": "russia.svg"
+    },
+    "rw": {
+        "name": "Rwanda",
+        "dial_code": "250",
+        "flag": "rwanda.svg"
+    },
+    "kn": {
+        "name": "Saint Kitts and Nevis",
+        "dial_code": "869",
+        "flag": "saint-kitts-and-nevis.svg"
+    },
+    "lc": {
+        "name": "Saint Lucia",
+        "dial_code": "758",
+        "flag": "saint-lucia.svg"
+    },
+    "vc": {
+        "name": "Saint Vincent and the Grenadines",
+        "dial_code": "784",
+        "flag": "saint-vincent-and-the-grenadines.svg"
+    },
+    "ws": {
+        "name": "Samoa",
+        "dial_code": "685",
+        "flag": "samoa.svg"
+    },
+    "sm": {
+        "name": "San Marino",
+        "dial_code": "378",
+        "flag": "san-marino.svg"
+    },
+    "st": {
+        "name": "Sao Tome and Principe",
+        "dial_code": "239",
+        "flag": "sao-tome-and-principe.svg"
+    },
+    "sa": {
+        "name": "Saudi Arabia",
+        "dial_code": "966",
+        "flag": "saudi-arabia.svg"
+    },
+    "sn": {
+        "name": "Senegal",
+        "dial_code": "221",
+        "flag": "senegal.svg"
+    },
+    "rs": {
+        "name": "Serbia",
+        "dial_code": "381",
+        "flag": "serbia.svg"
+    },
+    "sc": {
+        "name": "Seychelles",
+        "dial_code": "248",
+        "flag": "seychelles.svg"
+    },
+    "sl": {
+        "name": "Sierra Leone",
+        "dial_code": "232",
+        "flag": "sierra-leone.svg"
+    },
+    "sg": {
+        "name": "Singapore",
+        "dial_code": "65",
+        "flag": "singapore.svg"
+    },
+    "sk": {
+        "name": "Slovakia (Slovak Republic)",
+        "dial_code": "421",
+        "flag": "slovakia-slovak-republic.svg"
+    },
+    "si": {
+        "name": "Slovenia",
+        "dial_code": "386",
+        "flag": "slovenia.svg"
+    },
+    "sb": {
+        "name": "Solomon Islands",
+        "dial_code": "677",
+        "flag": "solomon-islands.svg"
+    },
+    "so": {
+        "name": "Somalia",
+        "dial_code": "252",
+        "flag": "somalia.svg"
+    },
+    "za": {
+        "name": "South Africa",
+        "dial_code": "27",
+        "flag": "south-africa.svg"
+    },
+    "gs": {
+        "name": "South Georgia and the South Sandwich Islands",
+        "dial_code": "44",
+        "flag": "south-georgia-and-the-south-sandwich-islands.svg"
+    },
+    "ss": {
+        "name": "South Sudan",
+        "dial_code": "211",
+        "flag": "south-sudan.svg"
+    },
+    "es": {
+        "name": "Spain",
+        "dial_code": "34",
+        "flag": "spain.svg"
+    },
+    "lk": {
+        "name": "Sri Lanka",
+        "dial_code": "94",
+        "flag": "Sri-lanka.svg"
+    },
+    "sh": {
+        "name": "St. Helena",
+        "dial_code": "290",
+        "flag": "st-helena.svg"
+    },
+    "pm": {
+        "name": "St. Pierre and Miquelon",
+        "dial_code": "508",
+        "flag": "st-pierre-and-miquelon.svg"
+    },
+    "sd": {
+        "name": "Sudan",
+        "dial_code": "249",
+        "flag": "sudan.svg"
+    },
+    "sr": {
+        "name": "Suriname",
+        "dial_code": "597",
+        "flag": "suriname.svg"
+    },
+    "sj": {
+        "name": "Svalbard and Jan Mayen Islands",
+        "dial_code": "47",
+        "flag": "svalbard-and-jan-mayen-islands.svg"
+    },
+    "sz": {
+        "name": "Swaziland",
+        "dial_code": "268",
+        "flag": "swaziland.svg"
+    },
+    "se": {
+        "name": "Sweden",
+        "dial_code": "46",
+        "flag": "sweden.svg"
+    },
+    "ch": {
+        "name": "Switzerland",
+        "dial_code": "41",
+        "flag": "switzerland.svg"
+    },
+    "sy": {
+        "name": "Syrian Arab Republic",
+        "dial_code": "963",
+        "flag": "syrian-arab-republic.svg"
+    },
+    "tw": {
+        "name": "Taiwan",
+        "dial_code": "886",
+        "flag": "taiwan.svg"
+    },
+    "tj": {
+        "name": "Tajikistan",
+        "dial_code": "992",
+        "flag": "tajikistan.svg"
+    },
+    "tz": {
+        "name": "Tanzania, United Republic of",
+        "dial_code": "255",
+        "flag": "tanzania-united-republic-of.svg"
+    },
+    "th": {
+        "name": "Thailand",
+        "dial_code": "66",
+        "flag": "thailand.svg"
+    },
+    "tg": {
+        "name": "Togo",
+        "dial_code": "228",
+        "flag": "togo.svg"
+    },
+    "tk": {
+        "name": "Tokelau",
+        "dial_code": "64",
+        "flag": "tokelau.svg"
+    },
+    "to": {
+        "name": "Tonga",
+        "dial_code": "676",
+        "flag": "tonga.svg"
+    },
+    "tt": {
+        "name": "Trinidad and Tobago",
+        "dial_code": "868",
+        "flag": "trinidad-and-tobago.svg"
+    },
+    "tn": {
+        "name": "Tunisia",
+        "dial_code": "216",
+        "flag": "tunisia.svg"
+    },
+    "tr": {
+        "name": "Turkey",
+        "dial_code": "90",
+        "flag": "turkey.svg"
+    },
+    "tm": {
+        "name": "Turkmenistan",
+        "dial_code": "993",
+        "flag": "turkmenistan.svg"
+    },
+    "tc": {
+        "name": "Turks and Caicos Islands",
+        "dial_code": "649",
+        "flag": "turks-and-caicos-islands.svg"
+    },
+    "tv": {
+        "name": "Tuvalu",
+        "dial_code": "688",
+        "flag": "tuvalu.svg"
+    },
+    "ug": {
+        "name": "Uganda",
+        "dial_code": "256",
+        "flag": "uganda.svg"
+    },
+    "ua": {
+        "name": "Ukraine",
+        "dial_code": "380",
+        "flag": "ukraine.svg"
+    },
+    "ae": {
+        "name": "United Arab Emirates",
+        "dial_code": "971",
+        "flag": "united-arab-emirates.svg"
+    },
+    "uk": {
+        "name": "United Kingdom",
+        "dial_code": "44",
+        "flag": "united-kingdom.svg"
+    },
+    "us": {
+        "name": "United States",
+        "dial_code": "1",
+        "flag": "united-states.svg"
+    },
+    "um": {
+        "name": "United States Minor Outlying Islands",
+        "dial_code": "1",
+        "flag": "united-states-minor-outlying-islands.svg"
+    },
+    "uy": {
+        "name": "Uruguay",
+        "dial_code": "598",
+        "flag": "uruguay.svg"
+    },
+    "uz": {
+        "name": "Uzbekistan",
+        "dial_code": "998",
+        "flag": "uzbekistan.svg"
+    },
+    "vu": {
+        "name": "Vanuatu",
+        "dial_code": "678",
+        "flag": "vanuatu.svg"
+    },
+    "va": {
+        "name": "Vatican City State (Holy See)",
+        "dial_code": "39",
+        "flag": "vatican-city-state.svg"
+    },
+    "ve": {
+        "name": "Venezuela",
+        "dial_code": "58",
+        "flag": "venezuela.svg"
+    },
+    "vn": {
+        "name": "Viet Nam",
+        "dial_code": "84",
+        "flag": "viet-nam.svg"
+    },
+    "vg": {
+        "name": "Virgin Islands (British)",
+        "dial_code": "1",
+        "flag": "virgin-islands-british.svg"
+    },
+    "vi": {
+        "name": "Virgin Islands (U.S.)",
+        "dial_code": "1",
+        "flag": "virgin-islands-us.svg"
+    },
+    "wf": {
+        "name": "Wallis and Futuna Islands",
+        "dial_code": "681",
+        "flag": "wallis-and-futuna-islands.svg"
+    },
+    "eh": {
+        "name": "Western Sahara",
+        "dial_code": "212",
+        "flag": "western-sahara.svg"
+    },
+    "ye": {
+        "name": "Yemen",
+        "dial_code": "967",
+        "flag": "yemen.svg"
+    },
+    "yu": {
+        "name": "Yugoslavia",
+        "dial_code": "381",
+        "flag": "yugoslavia.svg"
+    },
+    "zr": {
+        "name": "Zaire",
+        "dial_code": "243",
+        "flag": "zaire.svg"
+    },
+    "zm": {
+        "name": "Zambia",
+        "dial_code": "260",
+        "flag": "zambia.svg"
+    },
+    "zw": {
+        "name": "Zimbabwe",
+        "dial_code": "263",
+        "flag": "zimbabwe.svg"
+    }
+}

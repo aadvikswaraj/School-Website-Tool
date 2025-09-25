@@ -1,0 +1,66 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_static_pages %} active{% endblock %}
+
+{% block title %}Add Static Page{% endblock %}
+
+{% block head %}
+<script src="https://cdn.tiny.cloud/1/0ue8mtlw6om4gv1zo3h1k2sak9kpunhr0e5ccnb1jrizoah3/tinymce/5/tinymce.min.js" referrerpolicy="origin"></script>
+<script>
+    tinymce.init({
+      selector: '#content',
+      plugins: [
+      'advlist autolink lists link image charmap print preview anchor',
+      'searchreplace visualblocks code fullscreen',
+      'insertdatetime media table paste code help wordcount'
+      ],
+      toolbar: 'undo redo | formatselect | ' +
+      'bold italic backcolor | alignleft aligncenter ' +
+      'alignright alignjustify | bullist numlist outdent indent | ' +
+      'removeformat | help',
+      height: '400px',
+      setup: function (editor) {
+        editor.on('change', function () {
+            tinymce.triggerSave();
+        });
+      }
+    });
+  </script>
+{% endblock %}
+
+{% block body %}
+<form id="frm" action="/admin/static-pages/add/" method="post" class="container my-3" style="max-width: 1200px;" enctype="multipart/form-data">
+  {% csrf_token %}
+  <h1 class="h3 pb-2 mb-3 border-bottom">Add Static Page</h1>
+  <div class="mb-4">
+      <label for="title" class="form-label">Title<span class="ms-1 text-danger">*</span></label>
+      <input type="text" class="form-control" name="title" id="title" placeholder="Enter title" maxlength="100" autocomplete="off" value="{{ page.title }}">
+      <p id="title-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+  <div class="mb-4">
+      <label for="slug" class="form-label">Slug<span class="ms-1 text-danger">*</span></label>
+      <input type="text" class="form-control" name="slug" id="slug" placeholder="Enter slug" maxlength="100" autocomplete="off" value="{{ page.slug }}">
+      <p id="slug-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+   </div>
+    <div class="mb-4">
+        <label for="phone" class="form-label">Image</label>
+        <input type="file" accept="image/*" class="form-control" name="image" id="img">
+        <p id="phone-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <div class="form-check form-switch mb-4">
+        <input class="form-check-input" type="checkbox" id="is_active" name="is_active"{% if page.is_active %} checked{% endif %}>
+        <label class="form-check-label" for="is_active">Is Active</label>
+    </div>
+    <div class="mb-3">
+        <label for="address" class="form-label">Content<span class="ms-1 text-danger">*</span></label>
+        <textarea name="content" id="content" class="form-control"></textarea>
+        <p id="city-err" class="text-danger mb-0 ps-1 pt-1 d-none"></p>
+    </div>
+    <button type="submit" id="frm-submit-btn" class="btn btn-danger mt-2 mb-5" disabled>Add Page</button>
+</form>
+{% endblock %}
+
+{% block bottom %}
+<script src="/static/basic/js/form-v1.js"></script>
+<script src="/static/admin/static-pages/js/edit-static-page-v1.js"></script>
+{% endblock %}

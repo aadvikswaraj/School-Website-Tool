@@ -1,0 +1,48 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_admins %} active{% endblock %}
+
+{% block title %}Preview Admin{% endblock %}
+
+{% block head %}
+<style>
+    .fw-500{
+        font-weight: 500;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<h1 class="h3 pb-2 my-3 border-bottom">Preview Admin</h1>
+<div class="fs-6 mb-3">
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Name :-</span>{{ admin.name }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Username :-</span>{{ admin.username }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Mobile number :-</span>{{ admin.phone }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Email :-</span>{{ admin.email }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Is Active :-</span>
+    {% if admin.is_active %}
+    <img src="/static/imgs/icons/icon-yes.svg" alt="Yes">
+    {% else %}
+    <img src="/static/imgs/icons/icon-no.svg" alt="No">
+    {% endif %}
+    </p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Is Superadmin :-</span>
+    {% if admin.is_superadmin %}
+    <img src="/static/imgs/icons/icon-yes.svg" alt="Yes">
+    {% else %}
+    <img src="/static/imgs/icons/icon-no.svg" alt="No">
+    {% endif %}
+    </p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Permissions :-</span>{{ admin.permissions }}</p>
+    <p class="mb-3 pb-3 border-bottom"><span class="me-2 fw-500">Address :-</span>{{ admin.address }}</p>
+    <p class="mb-4 pb-3 border-bottom"><span class="me-2 fw-500">Updated At :-</span>{{ admin.last_updated }}</p>
+    <p class="mb-4 pb-3 border-bottom"><span class="me-2 fw-500">Created At :-</span>{{ admin.timestamp }}</p>
+</div>
+<a href="/admin/admins/edit/{{ admin.id }}/" class="btn btn-primary mb-5 me-2">Edit</a>
+<a href="/admin/admins/change-password/{{ admin.id }}/" class="btn btn-primary mb-5 me-2">Change password</a>
+<a href="/admin/admins/delete/{{ admin.id }}/" class="btn btn-danger me-2 mb-5">Delete</a>
+<a href="/admin/admins/" class="btn btn-secondary mb-5">Back</a>
+
+{% endblock %}
+
+{% block  bottom %}{% endblock %}

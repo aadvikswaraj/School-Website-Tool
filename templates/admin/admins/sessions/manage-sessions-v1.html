@@ -1,0 +1,62 @@
+{% extends 'admin/basic/nav-basic-1-v1.html' %}
+
+{% block admin_admins %} active{% endblock %}
+
+{% block title %}Admins{% endblock %}
+
+{% block head %}
+<script src="/static/admin/admins/js/manage-admin-sessions-pre-v1.js"></script>
+{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-4 border-bottom">
+    <h1 class="h3">Admin Sessions {{ admin_username }}</h1>
+</div>
+{% if sessions|length != 0 %}
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr class="border-0">
+            <th scope="col" class="border-0">ID</th>
+            <th scope="col" class="border-0">IP</th>
+            <th scope="col" class="border-0">Device</th>
+            <th scope="col" class="border-0">OS</th>
+            <th scope="col" class="border-0">Browser</th>
+            <th scope="col" class="border-0">LoggedIn At</th>
+            <th scope="col" class="border-0">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for session in sessions %}
+        <tr data-session-id="{{ session.id }}">
+            <td class="align-middle">{{ session.id }}</td>
+            <td class="align-middle">{{ session.ip }}</td>
+            <td class="align-middle">{{ session.device_family }} ({{ session.device_type }})</td>
+            <td class="align-middle">{{ session.os_family }}</td>
+            <td class="align-middle">{{ session.browser_family }} ({{ session.browser_version }})</td>
+            <td class="align-middle">{{ session.timestamp }}</td>
+            <td class="align-middle">
+                <button type="button" class="btn btn-success btn-sm" onclick="logout_session({{ session.id }}, this);">Logout</button>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="d-flex flex-row justify-content-end">
+    {% if previous_page <= 0 %}
+    <a href="javascript:void();" class="btn btn-outline-primary rounded-0 border-end-0 disabled">Previous</a>
+    {% else %}
+    <a href="/admin/admins/?page={{ previous_page }}{% if query %}&q={{ query }}{% endif %}" class="btn btn-outline-primary rounded-0 border-end-0 disabled">Previous</a>
+    {% endif %}
+    <a href="" class="btn btn-primary rounded-0">{{ page }}</a>
+    {% if next_page >= no_of_pages %}
+    <a href="javascript:void();" class="btn btn-outline-primary rounded-0 disabled">Next</a>
+    {% else %}
+    <a href="/admin/admins/?page={{ next_page }}{% if query %}&q={{ query }}{% endif %}" class="btn btn-outline-primary rounded-0 disabled">Next</a>
+    {% endif %}
+</div>
+{% else %}
+<h3 class="h4 text-center mt-5 text-secondary">No data available</h3>
+{% endif %}
+{% endblock %}
+
+{% block  bottom %}{% endblock %}
